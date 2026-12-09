@@ -5,6 +5,7 @@
   <img src="https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin">
   <img src="https://img.shields.io/badge/Jetpack_Compose-2458A7?logo=jetpackcompose&amp;logoColor=white" alt="Jetpack Compose">
   <img src="https://img.shields.io/badge/Android-7.0%2B-247344?logo=android&amp;logoColor=white" alt="Android 7.0 ou superior">
+  <p><a href="https://github.com/yesisr/cereja-cocktails/releases/tag/v1.0.0"><strong>Descarregar APK de teste</strong></a></p>
   <p>
     <a href="#capturas">Capturas</a> ·
     <a href="#funcionalidades">Funcionalidades</a> ·
