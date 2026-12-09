@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/imagens/icone.png" width="112" height="112" alt="Ícone do Cereja Cocktails">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" height="112" alt="Ícone do Cereja Cocktails">
   <h1>Cereja</h1>
   <p>Abana o telemóvel para descobrir um cocktail.<br>Lê a receita em português de Portugal.</p>
   <p>
