@@ -1,15 +1,17 @@
 <div align="center">
-  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" height="112" alt="Ícone do Cereja Cocktails">
+  <img src="docs/imagens/icone.png" width="112" height="112" alt="Ícone do Cereja Cocktails">
   <h1>Cereja</h1>
-  <p>Abana o telemóvel para descobrir um cocktail. Lê a receita em português de Portugal.</p>
-  <img src="https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin">
-  <img src="https://img.shields.io/badge/Jetpack_Compose-2458A7?logo=jetpackcompose&amp;logoColor=white" alt="Jetpack Compose">
-  <img src="https://img.shields.io/badge/Android-7.0%2B-247344?logo=android&amp;logoColor=white" alt="Android 7.0 ou superior">
-  <p><a href="https://github.com/yesisr/cereja-cocktails/releases/tag/v1.0.0"><strong>Descarregar APK de teste</strong></a></p>
+  <p>Abana o telemóvel para descobrir um cocktail.<br>Lê a receita em português de Portugal.</p>
+  <p>
+    <img src="https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin">
+    <img src="https://img.shields.io/badge/Jetpack_Compose-2458A7?logo=jetpackcompose&amp;logoColor=white" alt="Jetpack Compose">
+    <img src="https://img.shields.io/badge/Android_7.0%2B-247344?logo=android&amp;logoColor=white" alt="Android 7.0 ou superior">
+  </p>
+  <p><a href="https://github.com/yesisr/cereja-cocktails/releases/latest"><strong>Descarregar APK de teste</strong></a></p>
   <p>
     <a href="#capturas">Capturas</a> ·
     <a href="#funcionalidades">Funcionalidades</a> ·
-    <a href="#executar-localmente">Instalação</a> ·
+    <a href="#executar-localmente">Executar localmente</a> ·
     <a href="#testes-e-release">Testes e release</a>
   </p>
 </div>
