@@ -1,6 +1,6 @@
 <div align="center">
   <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" height="112" alt="Ícone do Cereja Cocktails">
-  <h1>Cereja Cocktails</h1>
+  <h1>Cereja</h1>
   <p>Abana o telemóvel para descobrir um cocktail. Lê a receita em português de Portugal.</p>
   <img src="https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin">
   <img src="https://img.shields.io/badge/Jetpack_Compose-2458A7?logo=jetpackcompose&amp;logoColor=white" alt="Jetpack Compose">
