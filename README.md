@@ -1,51 +1,99 @@
-<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" height="96" alt="Ícone do Cereja Cocktails">
+<div align="center">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" height="112" alt="Ícone do Cereja Cocktails">
+  <h1>Cereja Cocktails</h1>
+  <p>Abana o telemóvel para descobrir um cocktail. Lê a receita em português de Portugal.</p>
+  <img src="https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin">
+  <img src="https://img.shields.io/badge/Jetpack_Compose-2458A7?logo=jetpackcompose&amp;logoColor=white" alt="Jetpack Compose">
+  <img src="https://img.shields.io/badge/Android-7.0%2B-247344?logo=android&amp;logoColor=white" alt="Android 7.0 ou superior">
+  <p>
+    <a href="#capturas">Capturas</a> ·
+    <a href="#funcionalidades">Funcionalidades</a> ·
+    <a href="#executar-localmente">Instalação</a> ·
+    <a href="#testes-e-release">Testes e release</a>
+  </p>
+</div>
 
-# Cereja Cocktails
+## Capturas
 
-O Cereja é uma app Android de receitas de cocktails em português de Portugal. Nasceu de um trabalho com uma API em Kotlin para a cadeira de Programação de Dispositivos Móveis, no 3.º ano da licenciatura em Engenharia de Sistemas Informáticos na UPCA.
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/imagens/inicio.jpg" width="205" alt="Ecrã inicial com o Zima Blaster e o botão do shaker"></td>
+    <td align="center"><img src="docs/imagens/receita.jpg" width="205" alt="Receita do Zima Blaster com ingredientes e quantidades"></td>
+  </tr>
+  <tr>
+    <td align="center">Cocktail ao acaso</td>
+    <td align="center">Receita</td>
+  </tr>
+</table>
 
-<p>
-  <img src="docs/imagens/inicio.jpg" width="240" alt="Ecrã inicial do Cereja com a sugestão Zima Blaster e o botão para escolher outro cocktail">
-  <img src="docs/imagens/receita.jpg" width="240" alt="Receita do Zima Blaster com os ingredientes e as quantidades em mililitros">
-</p>
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/imagens/catalogo.jpg" width="205" alt="Catálogo de cocktails com seleção por letra"></td>
+    <td align="center"><img src="docs/imagens/pesquisa.jpg" width="205" alt="Campo de pesquisa e sugestões de cocktails clássicos"></td>
+    <td align="center"><img src="docs/imagens/favoritos.jpg" width="205" alt="Lista de favoritos com o cocktail Margarita"></td>
+  </tr>
+  <tr>
+    <td align="center">Catálogo A–Z</td>
+    <td align="center">Pesquisa</td>
+    <td align="center">Favoritos</td>
+  </tr>
+</table>
 
 ## Funcionalidades
 
-A app abre com um cocktail ao acaso. Para tirar outro, toca no shaker ou abana o telemóvel. Também podes percorrer a lista pela primeira letra ou pesquisar pelo nome.
-
-Cada receita mostra os ingredientes, as medidas e como preparar o cocktail. Onde ainda falta uma tradução, aparece o texto original. Podes partilhar a ligação da receita ou guardá-la nos favoritos durante a sessão.
+- **Cocktail ao acaso.** O início mostra uma sugestão. Toca no shaker ou abana o telemóvel para fazer outro sorteio.
+- **Catálogo e pesquisa.** Percorre os cocktails pela primeira letra, escreve um nome ou escolhe um dos clássicos sugeridos.
+- **Receitas.** Vê o copo indicado, os ingredientes, as quantidades e a preparação. A app mostra o texto original quando falta uma tradução.
+- **Favoritos e partilha.** Guarda cocktails nos favoritos durante a sessão ou partilha a ligação para a receita.
 
 ## Executar localmente
 
-1. Instala o Android Studio, o JDK 21 e a plataforma Android SDK 37.1.
-2. Abre a pasta do projeto no Android Studio e deixa o Gradle sincronizar.
-3. Usa um emulador ou um telemóvel com Android 7.0 (API 24) ou superior. Se usares um telemóvel, ativa a depuração USB.
-4. Seleciona `app` e carrega em **Run**. A app precisa de internet para ir buscar as receitas e as fotografias.
+Instala o **Android Studio**, o **JDK 21** e a plataforma **Android SDK 37.1**. Para testar, usa um emulador ou um telemóvel com Android 7.0 (API 24) ou superior. A app precisa de internet e já vem configurada com a chave pública de desenvolvimento da TheCocktailDB.
 
-Se preferires o terminal, aponta `JAVA_HOME` para o JDK 21 e `ANDROID_HOME` para a pasta do Android SDK. Com o emulador aberto ou o telemóvel ligado, podes instalar a versão de desenvolvimento.
+```bash
+git clone https://github.com/yesisr/cereja-cocktails.git
+cd cereja-cocktails
+```
+
+Abre a pasta no Android Studio e espera pela sincronização do Gradle. Seleciona a configuração `app`, escolhe o emulador ou um telemóvel com a depuração USB ativa e carrega em **Run**.
+
+Para instalar pelo terminal, define `JAVA_HOME` com o caminho do JDK 21 e `ANDROID_HOME` com o caminho do Android SDK. Com o emulador aberto ou o telemóvel ligado, corre o comando de instalação.
 
 ```bash
 ./gradlew :app:installDebug
 ```
 
+## Arquitetura e tecnologias
+
+| Tecnologia | Uso na app |
+| --- | --- |
+| Kotlin e Jetpack Compose | Ecrãs e animações, incluindo o líquido que reage à inclinação do telemóvel |
+| Navigation Compose | Navegação entre os separadores e o detalhe da receita |
+| ViewModel e StateFlow | Estado dos ecrãs, do carregamento aos resultados ou à mensagem de erro |
+| OkHttp e TheCocktailDB | Pedidos para listar, pesquisar, sortear ou consultar uma receita pelo identificador |
+| Coil e AndroidX Palette | Carregamento das fotografias e extração da cor usada na interface |
+
+Ao abrir um cocktail, o ecrã de detalhe usa o identificador para pedir a receita completa. O modelo aplica as traduções ao ler a resposta da API. [ViewModel da receita](app/src/main/java/com/ipca/cocktail_dictionary/ui/home/CocktailDetailViewModel.kt) · [Traduções](app/src/main/assets/traducoes_pt.json)
+
 ## Testes e release
 
-```bash
-./gradlew :app:testDebugUnitTest :app:lintRelease
-./gradlew :app:connectedDebugAndroidTest
-./gradlew :app:assembleRelease
-```
+| Tarefa | Comando |
+| --- | --- |
+| Testes unitários | `./gradlew :app:testDebugUnitTest` |
+| Testes instrumentados | `./gradlew :app:connectedDebugAndroidTest` |
+| Análise estática da release | `./gradlew :app:lintRelease` |
+| Gerar o APK de release | `./gradlew :app:assembleRelease` |
 
 Para o teste instrumentado, deixa o emulador aberto ou liga o telemóvel. No Windows, usa `gradlew.bat`.
 
-O APK da versão 1.0 fica em `app/build/outputs/apk/release/app-release-unsigned.apk`. Para o distribuir, usa a tua chave de release e a opção **Build → Generate Signed App Bundle or APK** do Android Studio. [Como assinar um APK](https://developer.android.com/studio/publish/app-signing)
+A build da versão 1.0 produz o APK por assinar em `app/build/outputs/apk/release/app-release-unsigned.apk`. Para o distribuir, usa a tua chave de release e a opção **Build → Generate Signed App Bundle or APK** do Android Studio. [Como assinar um APK](https://developer.android.com/studio/publish/app-signing)
 
-## Projeto e créditos
+## Contexto do projeto
 
-A app foi escrita em Kotlin com Jetpack Compose. No módulo `app`, os ViewModels fazem os pedidos com OkHttp e o Coil carrega as fotografias. As traduções estão no ficheiro [`traducoes_pt.json`](app/src/main/assets/traducoes_pt.json).
+O Cereja nasceu de um trabalho com uma API em Kotlin para a cadeira de Programação de Dispositivos Móveis, no 3.º ano da licenciatura em Engenharia de Sistemas Informáticos na UPCA.
 
-As receitas e as fotografias vêm da TheCocktailDB. A chave pública `1` serve para desenvolvimento e trabalhos académicos. Para publicar a app, é preciso uma chave Premium. [Documentação da TheCocktailDB](https://www.thecocktaildb.com/documentation)
+## Créditos
 
-O projeto inclui um guia com exemplos e uma explicação de como o código estava organizado no início. [Guia de implementação](GUIA.md)
-
-As duas fontes da app têm licença SIL Open Font License. [Instrument Sans](licenses/InstrumentSans-OFL.txt) e [Shrikhand](licenses/Shrikhand-OFL.txt)
+- Projeto de Bruno Alexandre Moreira de Paiva. [Perfil no GitHub](https://github.com/yesisr)
+- As receitas e fotografias vêm da TheCocktailDB. O projeto usa a chave pública `1` para desenvolvimento e trabalhos académicos. A publicação pública requer uma chave Premium. [Documentação da TheCocktailDB](https://www.thecocktaildb.com/documentation)
+- As fontes da app têm licença SIL Open Font License. [Instrument Sans](licenses/InstrumentSans-OFL.txt) e [Shrikhand](licenses/Shrikhand-OFL.txt)
