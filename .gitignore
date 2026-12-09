@@ -1,0 +1,23 @@
+# Gradle e Android Studio
+.gradle/
+.kotlin/
+build/
+.idea/
+*.iml
+local.properties
+.externalNativeBuild/
+.cxx/
+/captures/
+
+# Artefactos e credenciais locais
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
